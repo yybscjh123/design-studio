@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+.word-env/
+node_modules/

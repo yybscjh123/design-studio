@@ -1,0 +1,6 @@
+python-docx
+Pillow
+numpy
+matplotlib
+PyMuPDF
+pywin32; sys_platform == 'win32'

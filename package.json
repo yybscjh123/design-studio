@@ -1,0 +1,30 @@
+{
+  "name": "design-studio",
+  "version": "4.1.0",
+  "description": "通用设计工作室，内置 Word 美化与多媒介设计评审",
+  "license": "MIT",
+  "author": "yybscjh123 (based on huashu-design by 花叔)",
+  "homepage": "https://github.com/yybscjh123/design-studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yybscjh123/design-studio.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "agent-skill"
+  ],
+  "files": [
+    "SKILL.md",
+    "references",
+    "assets",
+    "scripts",
+    "modules",
+    "SECURITY.md"
+  ],
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.59.1",
+    "pptxgenjs": "^4.0.1"
+  }
+}
