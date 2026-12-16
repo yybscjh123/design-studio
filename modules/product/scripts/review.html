@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Product UI Design · 设计选稿</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f0;color:#20211c;font:15px/1.5 system-ui,sans-serif}main{width:min(1560px,96%);margin:auto}header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:20px 0}strong{font-size:18px;letter-spacing:-.6px}h1{font-size:clamp(22px,3vw,42px);margin:8px 0 22px;letter-spacing:-.04em;line-height:1.12}button{font:inherit;font-weight:500;background:transparent;border:1px solid #cecec8;color:inherit;border-radius:7px;cursor:pointer;padding:7px 14px}button:hover{border-color:#222}button[aria-pressed=true],#copy{color:white;background:#20211c;border-color:#20211c}nav{gap:5px}#views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}#views.solo{display:block}article{min-width:0}article button{width:100%;padding:0;overflow:hidden;display:block;border-radius:8px;background:#fff}img{display:block;width:100%;height:auto}#views.mobile img{max-height:62vh;object-fit:contain}#views.mobile article button{width:fit-content;margin:auto;background:transparent;border-color:transparent}#views.mobile img{width:auto;max-width:100%}.solo article{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,21%);gap:26px;align-items:start}.solo article img{max-height:73vh;object-fit:contain}h2{font-size:18px;margin:16px 0 6px}b{display:inline-block;background:#ffda51;color:#151515;padding:1px 8px;border-radius:4px;margin-right:9px}p{margin:6px 0;color:#50514a;overflow-wrap:anywhere}footer{border-top:1px solid #d7d8d2;margin:24px 0;padding:16px 0}#message{white-space:pre-line}small{font-size:13px;color:#555750}
+@media(max-width:820px){#views,.solo article{display:block}article{margin-bottom:22px}nav{gap:4px}button{padding:8px 11px}main{width:92%}header{padding:14px 0}#views.mobile img{max-height:65vh}footer{align-items:start}}
+#views.solo.mobile img{max-height:80vh}#views.solo.mobile article button{cursor:zoom-out}#views:not(.solo) article button{cursor:zoom-in}</style></head><body><main>
+<header><strong>Product UI Design</strong><nav id="platform"></nav><nav id="tabs"></nav></header>
+<h1></h1><div id="views"></div><footer><div><div id="message">点击设计稿放大，按 1 / 2 / 3 切换，按 Esc 总览。</div><small>预览不会锁定方向。请把选择和修改意见发给你的 Agent。</small></div><button id="copy" hidden>复制选稿回复</button></footer></main>
+<script>
+const {spec,images}=/*BOARD_DATA*/null;
+const labels = { web: '网页', wechat: '微信小程序', app: 'App' };
+let platform=Object.keys(images)[0],selected=-1;
+const el=s=>document.querySelector(s);
+const add=(root,tag,text)=>{let node=document.createElement(tag);node.textContent=text;root.append(node);return node};
+function buttons(sel,labels,active,action){const node=el(sel);node.replaceChildren();labels.forEach((v,i)=>{const b=add(node,'button',v);b.setAttribute('aria-pressed',i===active);b.onclick=()=>{action(i);draw()}})}
+function draw(){
+ el('h1').textContent=spec.title;
+ const platforms=Object.keys(images)
+ buttons('#platform',platforms.map(t=>labels[t]),platforms.indexOf(platform),i=>platform=platforms[i])
+ buttons('#tabs',['总览','A','B','C'],selected+1,i=>selected=i-1);
+ const box=el('#views');
+ box.classList.toggle('solo', selected >= 0);
+ box.classList.toggle('mobile', platform !== 'web');
+ box.replaceChildren();
+ spec.directions.forEach((d,i)=>{if(selected>=0&&selected!==i)return;const a=add(box,'article',''),b=add(a,'button',''),img=add(b,'img','')
+ img.alt=d.id+' '+d.name;img.src=images[platform][i].src;b.onclick=()=>{selected=selected===i?-1:i;draw()};
+ const desc=add(a,'div',''),title=add(desc,'h2','');add(title,'b',d.id);title.append(d.name);add(desc,'p',d.layout);if(selected!==-1)add(desc,'p',d.visual);add(desc,'p',d.interaction);add(desc,'p','取舍 · '+d.tradeoff)})
+ el('#copy').hidden=selected<0;
+ el('#message').textContent=selected<0?'点击设计稿放大，按 1 / 2 / 3 切换，按 Esc 总览。':'我选 '+spec.directions[selected].id+'「'+spec.directions[selected].name+'」。';
+}
+el('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('#message').textContent);el('#copy').textContent='已复制';setTimeout(()=>el('#copy').textContent='复制选稿回复',1400)}catch{const r=document.createRange();r.selectNodeContents(el('#message'));getSelection().removeAllRanges();getSelection().addRange(r)}};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;if(['1','2','3','Escape'].includes(e.key)){selected=e.key==='Escape'?-1:Number(e.key)-1;draw()}});draw()
+</script></body></html>

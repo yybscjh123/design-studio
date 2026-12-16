@@ -1,6 +1,6 @@
 # Design Studio · 通用设计工作室
 
-一次安装，支持 Word 排版、网页、微信小程序、App、PPT、海报、信息图和动效。助手根据交付物选择工作流。Word 模块已内置，无需安装其他 Skill、运行连接脚本或修改配置。
+一次安装，支持 Word 排版、网页、微信小程序、App、PPT、海报、信息图和动效。助手根据交付物选择工作流。Word 和 Product UI 模块均已内置，无需安装其他 Skill、运行连接脚本或修改配置。
 
 > 用 design-studio 美化这份 Word，面向竞赛评委，保留原文和数字，自动择优，交付可编辑 DOCX 和 PDF。
 
@@ -21,6 +21,20 @@ git clone https://github.com/yybscjh123/design-studio.git "$HOME/.codex/skills/d
 已通过 Git 安装的用户可在该目录执行 git pull --ff-only。旧版独立 Word 技能不再需要。用 ZIP 安装时将解压后的根文件夹改名为 design-studio，放入技能目录。
 
 完整 Word 流程需要能读图、执行命令和委派子代理的助手，以及 Python 3.10+、Windows 和支持 COM 的桌面版 Word 或 WPS。首次使用缺少 Python 包时，助手按[依赖清单](modules/word/requirements.txt)在工作区建虚拟环境安装，需要网络及安装权限。其他设计任务按需使用各自的工具。
+
+## 产品界面设计
+
+> 用 design-studio 为社区菜场设计微信小程序和网页版。顾客今晚选菜、明早自提。先给我看三种方向，选好再做可点击原型。
+
+同一份需求先探索六个构思，再选三种不同的布局和操作路径。各端并排看稿，只选一次。选定后保留品牌和素材，分别检查网页键盘操作、小程序胶囊与安全区、App 系统导航与返回。已定稿或局部修改直接沿用现有方向。
+
+| A · 逛鲜菜摊 | B · 照单买菜 | C · 明早一篮 |
+| --- | --- | --- |
+| ![A](docs/product/A-wechat.png) | ![B](docs/product/B-wechat.png) | ![C](docs/product/C-wechat.png) |
+
+青禾菜场示例来自原项目，数据为演示内容。可选工具使用 Node.js 22+，支持保存轮次、生成离线看稿板和检查透明素材。没有 Node.js 时仍可由助手按手册设计和评审。独立评审需要宿主支持子代理。
+
+[界面工作流](modules/product/workflow.md) · [跨端选稿](modules/product/references/art-direction.md) · [素材处理](modules/product/references/assets.md) · [Product UI Design 许可](modules/product/LICENSE)
 
 ## Word 美化流程
 
